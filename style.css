@@ -223,6 +223,18 @@ img {
     transition: 0.3s;
   }
 
+  .nav-toggle:checked ~ .nav-toggle-label .bar:nth-child(1) {
+    transform: rotate(-45deg) translate(-5px, 6px);
+  }
+
+  .nav-toggle:checked ~ .nav-toggle-label .bar:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle:checked ~ .nav-toggle-label .bar:nth-child(3) {
+    transform: rotate(45deg) translate(-5px, -6px);
+  }
+
   .nav-links {
     position: absolute;
     top: 100%;

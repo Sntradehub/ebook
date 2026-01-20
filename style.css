@@ -109,9 +109,7 @@ body {
 /* ================= LAYOUT CONTAINER ================= */
 .hero,
 .nav {
-  max-width: 1180px;
-  margin-left: auto;
-  margin-right: auto;
+  width: 100%;
 }
 
 body {
@@ -129,8 +127,7 @@ img {
 /* ================= NAVBAR ================= */
 /* ================= NAVBAR FIX ================= */
 .nav {
-  max-width: 1180px;              /* controls width */
-  margin: 20px auto;              /* centers navbar */
+  margin: 20px 0;              /* centers navbar */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -198,6 +195,54 @@ img {
   box-shadow: 0 12px 30px rgba(107,90,20,0.32), 0 0 0 4px rgba(107,90,20,0.08);
 }
 
+/* ================= HAMBURGER MENU ================= */
+.nav-toggle {
+  display: none;
+}
+
+.nav-toggle-label {
+  display: none;
+}
+
+@media (max-width: 600px) {
+  .nav-toggle-label {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    margin-left: auto;
+    margin-right: 10px;
+  }
+
+  .bar {
+    width: 25px;
+    height: 3px;
+    background: #fff;
+    transition: 0.3s;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: #6b5a14;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    transform: translateY(-100%);
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s;
+    z-index: 10;
+  }
+
+  .nav-toggle:checked ~ .nav-links {
+    transform: translateY(0);
+    opacity: 1;
+    visibility: visible;
+  }
+}
 
 /* ================= HERO ================= */
 .hero {
@@ -338,21 +383,10 @@ img {
   color: #fff;
   width: 100%;
   height: 30rem;
-  transition: transform 260ms ease, box-shadow 260ms ease;
   box-shadow: 0 12px 30px rgba(0,0,0,0.12);
 }
 
-.lower:hover {
-  transform: translateY(-8px);
-  box-shadow: 0 40px 80px rgba(0,0,0,0.22);
-}
-
 .lower .left, .lower .right {
-  transition: transform 260ms ease;
-}
-
-.lower .right img:hover {
-  transform: translateY(-6px) scale(1.02);
 }
 
 .lower .left {
@@ -416,11 +450,6 @@ img {
 
 /* ================= RESPONSIVE ================= */
 @media (max-width: 1200px) {
-  .hero,
-  .nav {
-    max-width: 1000px;
-  }
-
   .col-right img {
     width: 380px;
   }
